@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchdog - Uptime Monitor</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot" id="health-dot"></span><h1>Watchdog</h1></div>
+  <div class="meta"><span id="summary">loading...</span></div>
+</header>
+
+<main>
+  <section class="toolbar">
+    <form id="add-form">
+      <input id="f-name" type="text" placeholder="Name (e.g. My blog)" maxlength="80">
+      <input id="f-url" type="url" placeholder="https://example.com" required maxlength="500">
+      <input id="f-interval" type="number" value="60" min="10" max="86400" title="Check every N seconds">
+      <button type="submit">Add site</button>
+    </form>
+  </section>
+
+  <section id="cards" class="cards"></section>
+
+  <section class="events">
+    <h2>Recent events</h2>
+    <ul id="event-list"></ul>
+  </section>
+</main>
+
+<template id="card-tpl">
+  <article class="card">
+    <div class="card-head">
+      <span class="status"></span>
+      <div><h3 class="name"></h3><a class="url" target="_blank" rel="noopener"></a></div>
+      <div class="actions">
+        <button class="pause" title="Pause / resume">⏸</button>
+        <button class="del" title="Delete">✕</button>
+      </div>
+    </div>
+    <canvas class="spark" width="280" height="48"></canvas>
+    <div class="stats"></div>
+    <div class="last"></div>
+  </article>
+</template>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

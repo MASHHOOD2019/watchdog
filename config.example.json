@@ -1,0 +1,1 @@
+{"_note":"Copy this file to config.json and fill in your own values. Any section left empty is simply skipped.","email":{"from":"you@example.com","password":"your-app-password","smtp_host":"smtp.gmail.com","smtp_port":587,"to":"alerts@example.com","username":"you@example.com"},"telegram":{"bot_token":"123456789:AAExampleTokenFromBotFather","chat_id":"987654321"}}
