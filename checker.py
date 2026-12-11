@@ -4,6 +4,7 @@ Each enabled site is checked on its own schedule. A site is only marked
 DOWN after its configured number of consecutive failures (retries), which
 avoids false alarms from single blips. State transitions are written to
 the events table and forwarded to the alerter.
+
 """
 
 import logging
@@ -39,6 +40,7 @@ def http_check(url: str, timeout: int) -> tuple[bool, int | None, float | None, 
 
 
 class Checker(threading.Thread):
+
     daemon = True
 
     def __init__(self, db, alerter):
@@ -55,15 +57,24 @@ class Checker(threading.Thread):
     def run(self) -> None:
         log.info("Checker thread started")
         while not self._stop.is_set():
-            now = time.time()
-            for site in self.db.list_sites():
-                if not site["enabled"]:
-                    continue
-                site_id = site["id"]
-                if now < self._next_run.get(site_id, 0):
-                    continue
-                self._next_run[site_id] = now + max(10, site["interval_sec"])
-                self._check_site(site)
+            try:
+                now = time.time()
+                for site in self.db.list_sites():
+                    if not site["enabled"]:
+                        continue
+                    site_id = site["id"]
+                    if now < self._next_run.get(site_id, 0):
+                        continue
+                    self._next_run[site_id] = now + max(10, site["interval_sec"])
+                    try:
+                        self._check_site(site)
+                    except Exception:
+                        # One bad site must never stop checking for all sites.
+                        log.exception("check failed for site %s", site_id)
+            except Exception:
+                # Never let the checker thread die: a dead thread means
+                # "Last check" goes stale forever with no error shown.
+                log.exception("checker loop failed, will retry")
             self._stop.wait(2)
 
     def _check_site(self, site: dict) -> None:
