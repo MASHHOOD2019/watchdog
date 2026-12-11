@@ -9,9 +9,9 @@ Docker, no server to rent.
 
 ## Screenshots
 
-![Watchdog dashboard, desktop](../screenshots/watchdog/watchdog-dashboard.png)
+![Watchdog dashboard, desktop](screenshots/watchdog/watchdog-dashboard.png)
 
-![Watchdog dashboard, phone width](../screenshots/watchdog/watchdog-dashboard-phone.png)
+![Watchdog dashboard, phone width](screenshots/watchdog/watchdog-dashboard-phone.png)
 
 Both images are the real dashboard at `http://localhost:8000`,
 captured in a headless browser on 11 Dec 2026. Two sites were
